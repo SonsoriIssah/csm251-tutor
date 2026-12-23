@@ -9,9 +9,9 @@
    In body: {{img:name|caption}} shows a diagram from source/diagrams, {{svg:name}} a drawn figure. */
 
 var UNITS = [
-  { id: "A", name: "Semiconductor physics", note: "From the semiconductor-theory lectures. Midsem material, still examined at the end of semester." },
-  { id: "B", name: "Diodes", note: "From the diode lectures. Midsem material, still examined at the end of semester." },
-  { id: "C", name: "DC power supplies: rectifiers, filters and regulators", note: "New since the midsem (the rectifier lecture notes)." },
+  { id: "A", name: "Semiconductor physics", note: "From the semiconductor-theory lectures." },
+  { id: "B", name: "Diodes", note: "From the diode lectures." },
+  { id: "C", name: "DC power supplies: rectifiers, filters and regulators", note: "From the rectifier lecture notes." },
   { id: "D", name: "Bipolar junction transistors", note: "Not in your notes folder yet, but 38 of the 80 past-paper questions are on BJTs. Learn it unless your lecturer says it is out." }
 ];
 

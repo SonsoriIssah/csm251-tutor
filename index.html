@@ -229,7 +229,7 @@ dl.gloss dd{margin:2px 0 0}
   <button id="menuBtn" class="iconbtn" aria-label="Open menu">☰</button>
   <a class="brand" href="#/">CSM 251 Tutor<small>Introductory Electronics · end-of-semester course</small></a>
   <input id="search" type="search" placeholder="Search lessons, terms and questions: Zener, ripple, Q27, β…" aria-label="Search">
-  <a class="allc iconbtn" href="https://sonsoriissah.github.io/" aria-label="All courses" title="All courses"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg><span>All courses</span></a>
+  <a class="allc iconbtn" href="https://sonsoriissah.github.io/" aria-label="All courses" title="All courses"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1.5"/><rect x="9" y="1" width="6" height="6" rx="1.5"/><rect x="1" y="9" width="6" height="6" rx="1.5"/><rect x="9" y="9" width="6" height="6" rx="1.5"/></svg><span>All courses</span></a><script>if(location.protocol==='file:')document.querySelector('.allc').href='../../Dashboard/index.html'</script>
   <button id="themeBtn" class="iconbtn" aria-label="Toggle dark mode" title="Dark / light">◐</button>
 </header>
 <div class="layout">
@@ -1009,9 +1009,9 @@ var FACTS = [
    In body: {{img:name|caption}} shows a diagram from source/diagrams, {{svg:name}} a drawn figure. */
 
 var UNITS = [
-  { id: "A", name: "Semiconductor physics", note: "From the semiconductor-theory lectures. Midsem material, still examined at the end of semester." },
-  { id: "B", name: "Diodes", note: "From the diode lectures. Midsem material, still examined at the end of semester." },
-  { id: "C", name: "DC power supplies: rectifiers, filters and regulators", note: "New since the midsem (the rectifier lecture notes)." },
+  { id: "A", name: "Semiconductor physics", note: "From the semiconductor-theory lectures." },
+  { id: "B", name: "Diodes", note: "From the diode lectures." },
+  { id: "C", name: "DC power supplies: rectifiers, filters and regulators", note: "From the rectifier lecture notes." },
   { id: "D", name: "Bipolar junction transistors", note: "Not in your notes folder yet, but 38 of the 80 past-paper questions are on BJTs. Learn it unless your lecturer says it is out." }
 ];
 
@@ -2728,14 +2728,14 @@ var ENDSEM = {
     "Sleep. A tired brain makes sign and unit slips in circuit questions."
   ],
   blocks: [
-    { t: "Power supply 1: the supply chain and rectifiers (new material)", ls: ["supply", "halfwave", "fullwave"], h: 4 },
-    { t: "Power supply 2: filters, regulators and fault-finding (new material)", ls: ["filter", "regulator", "complete"], h: 4 },
+    { t: "Semiconductor physics 1: bands, carriers and doping", ls: ["bands", "intrinsic", "doping"], h: 3 },
+    { t: "Semiconductor physics 2: currents, the junction and breakdown", ls: ["drift", "junction", "bias"], h: 3 },
     { t: "Diodes: ideal model and diode circuits (diagram heavy)", ls: ["ideal", "dcirc"], h: 3 },
     { t: "Diodes: real diode, models and types", ls: ["real", "models", "types"], h: 3 },
+    { t: "Power supply 1: the supply chain and rectifiers", ls: ["supply", "halfwave", "fullwave"], h: 4 },
+    { t: "Power supply 2: filters, regulators and fault-finding", ls: ["filter", "regulator", "complete"], h: 4 },
     { t: "BJT basics", ls: ["bjt"], h: 3 },
-    { t: "BJT circuits (diagram heavy)", ls: ["bjtdc"], h: 4 },
-    { t: "Semiconductor physics 1: bands, carriers and doping", ls: ["bands", "intrinsic", "doping"], h: 3 },
-    { t: "Semiconductor physics 2: currents, the junction and breakdown", ls: ["drift", "junction", "bias"], h: 3 }
+    { t: "BJT circuits (diagram heavy)", ls: ["bjtdc"], h: 4 }
   ]
 };
 
@@ -2844,7 +2844,7 @@ var ENDSEM = {
       return '<a href="' + href + '" class="' + (act ? "active " : "") + (cls || "") + '"><span>' + label + "</span>" + (cnt !== undefined && cnt !== "" ? '<span class="count">' + cnt + "</span>" : "") + "</a>";
     }
     var wkDone = WALKN.filter(function (n) { return S.wk[n]; }).length;
-    var h = "<h3>Start here</h3>" + link("#/", "Home") + link("#/final", "End-of-sem guide and plan") + link("#/learn", "Learning path", count(S.ls) + "/" + LESSONS.length) +
+    var h = "<h3>Start here</h3>" + link("#/", "Home") + link("#/learn", "Learning path", count(S.ls) + "/" + LESSONS.length) + link("#/final", "End-of-sem guide and plan") +
       "<h3>Practise</h3>" + link("#/solve", "Diagram questions, step by step", wkDone + "/" + WALKN.length, "hot") +
       link("#/drills", "Drills with new numbers", DRILL_ORDER.length) + link("#/checklist", "Stage tests", LESSONS.filter(function (l) { return passed(l.id); }).length + "/" + LESSONS.length) +
       link("#/recall", "Recall cards") + link("#/mock", "Mock exam (timed)") + link("#/q/" + firstOpen(), "Past paper, one by one", answered(QUESTIONS) + "/" + N) +
@@ -2888,7 +2888,7 @@ var ENDSEM = {
         b.ls.map(function (id) { var l = LES[id]; return '<a class="pill ' + (S.ls[id] ? "ok" : "acc") + '" href="#/lesson/' + id + '">' + (S.ls[id] ? "✓ " : "") + l.short + "</a>"; }).join("") +
         '<span class="small"> then the stage tests' + (diag ? ' and the <a href="#/solve">step-by-step diagram questions</a> for these lessons' : "") + ".</span>";
     }).join("<br>");
-    if (d.kind === "practice") return "<b>Mixed practice</b><br><span class=\"small\">Five unfinished <a href=\"#/solve\">diagram walkthroughs</a>, three <a href=\"#/drills\">drills</a>, and your “again” <a href=\"#/recall\">recall cards</a>.</span>";
+    if (d.kind === "practice") return "<b>Mixed practice</b><br><span class=\"small\">Only from lessons you have studied: up to five unfinished <a href=\"#/solve\">diagram walkthroughs</a>, three <a href=\"#/drills\">drills</a>, and your “again” <a href=\"#/recall\">recall cards</a>.</span>";
     if (d.kind === "mock") return "<b>Mock exam</b><br><span class=\"small\">A 40-question <a href=\"#/mock\">mock</a> (mixed past paper and new practice), then redo every question you got wrong, using the step-by-step solver for the circuits.</span>";
     return "<b>Final review</b><br><span class=\"small\">All <a href=\"#/recall\">recall cards</a>, the <a href=\"#/formulas\">formula sheet</a>, and the night-before checklist in the <a href=\"#/final\">guide</a>.</span>";
   }
@@ -2913,12 +2913,11 @@ var ENDSEM = {
     var wkDone = WALKN.filter(function (n) { return S.wk[n]; }).length, ps = LESSONS.filter(function (l) { return passed(l.id); }).length;
     var h = "<h1>CSM 251 · Introductory Electronics</h1>" +
       '<p class="muted">Your end-of-semester course: ' + LESSONS.length + " lessons built from your lecture notes (now with the rectifier notes), every past-paper question taught and solved, step-by-step solving on every circuit diagram, drills that make new numbers, stage tests, recall cards and a timed mock exam.</p>";
+    h += '<div class="card"><b>' + (count(S.ls) ? "Carry on" : "Start here") + '</b><div class="toolbar">' +
+      (nl ? '<a class="btn primary" href="#/lesson/' + nl.id + '">Lesson ' + (LESSONS.indexOf(nl) + 1) + " of " + LESSONS.length + ": " + nl.name + "</a>" : '<a class="btn primary" href="#/mock">Every lesson studied: take a mock</a>') +
+      '<a class="btn" href="#/learn">See all lessons in order</a></div></div>';
     if (dl === null) h += '<div class="card"><b>When is your CSM 251 end-of-semester exam?</b><div class="small muted">Set the date and the course makes a day-by-day plan for the time you have left.</div>' + dateForm() + "</div>";
     else h += '<div class="card"><div class="stat">' + (dl > 0 ? dl + " <small>day" + (dl === 1 ? "" : "s") + " to the exam</small>" : dl === 0 ? "Exam day" : "<small>exam date passed</small>") + "</div>" + planHTML(1) + '<div class="toolbar"><a class="btn" href="#/final">See the whole plan</a></div></div>';
-    h += '<div class="card"><b>Pick up where you left off</b><div class="toolbar">' +
-      (nl ? '<a class="btn primary" href="#/lesson/' + nl.id + '">Next lesson: ' + nl.name + "</a>" : '<a class="btn primary" href="#/mock">Every lesson studied: take a mock</a>') +
-      '<a class="btn" href="#/solve">Diagram questions, step by step</a><a class="btn" href="#/drills">Drills</a><a class="btn" href="#/recall">Recall cards</a></div></div>';
-    h += '<div class="hotnote"><b>Diagram questions carry the big marks.</b> Your midsem had about 8 of them. Every circuit in the past paper now has a guided solve: each step lights up the part of the circuit you are working on, says why that step comes next and which law the equation comes from, and lets you work the number out before it is shown. <a href="#/solve">Open the diagram questions</a>.</div>';
     h += '<div class="grid">' +
       '<div class="card"><div class="stat">' + count(S.ls) + " <small>/ " + LESSONS.length + " lessons studied</small></div>" + bar(count(S.ls), LESSONS.length) + "</div>" +
       '<div class="card"><div class="stat">' + wkDone + " <small>/ " + WALKN.length + " diagram solves</small></div>" + bar(wkDone, WALKN.length) + "</div>" +
@@ -2927,16 +2926,16 @@ var ENDSEM = {
     h += "<h2>The four units</h2>";
     UNITS.forEach(function (u) {
       var st = u.ls.filter(function (l) { return S.ls[l.id]; }).length, pp = u.ls.filter(function (l) { return passed(l.id); }).length, nx = u.ls.filter(function (l) { return !S.ls[l.id]; })[0] || u.ls[0];
-      h += '<div class="card"><b>Unit ' + u.id + ". " + u.name + "</b> " + (u.id === "C" ? '<span class="pill hot">new since the midsem</span>' : "") +
-        '<div class="small muted">' + u.note + "</div>" + bar(st, u.ls.length) + '<div class="small muted">' + st + " / " + u.ls.length + " studied · " + pp + " stage tests passed</div>" +
+      h += '<div class="card"><b>Unit ' + u.id + ". " + u.name + "</b> " + '<div class="small muted">' + u.note + "</div>" + bar(st, u.ls.length) + '<div class="small muted">' + st + " / " + u.ls.length + " studied · " + pp + " stage tests passed</div>" +
         '<div class="toolbar"><a class="btn" href="#/lesson/' + nx.id + '">' + (st ? "Continue: " : "Start: ") + nx.short + '</a><a class="btn" href="#/learn#u' + u.id + '">All lessons</a></div></div>';
     });
+    h += '<h2>After a lesson, practise it</h2><div class="card"><div class="toolbar"><a class="btn" href="#/solve">Diagram questions, step by step</a><a class="btn" href="#/drills">Drills</a><a class="btn" href="#/recall">Recall cards</a></div><p class="small muted">Diagram questions carry the big marks. Each step lights up the part of the circuit you are working on, says why that step comes next, and lets you work the number out before it is shown.</p></div>';
     return h;
   }
 
   /* ---------- learning path ---------- */
   function viewLearn() {
-    var h = '<div class="crumbs"><a href="#/">Home</a></div><h1>Learning path</h1><p class="muted">Work down each unit. Read the lesson, mark it studied, then pass its stage test (75%) to unlock the next stage. Units are independent, so you can start with whichever your lecturer stresses. Power supplies (Unit C) is the material added since the midsem.</p>';
+    var h = '<div class="crumbs"><a href="#/">Home</a></div><h1>Learning path</h1><p class="muted">Work down each unit. Read the lesson, mark it studied, then pass its stage test (75%) to unlock the next stage. Start at Unit A, lesson 1, and go in order: each lesson uses ideas from the ones before it.</p>';
     UNITS.forEach(function (u) {
       h += '<div class="card" id="u' + u.id + '"><h2 style="margin-top:0">Unit ' + u.id + ". " + u.name + '</h2><p class="small muted">' + u.note + '</p><ol class="path">';
       u.ls.forEach(function (l, k) {
@@ -2967,7 +2966,7 @@ var ENDSEM = {
     var l = LES[id]; if (!l) return notFound();
     var u = UNIT[l.unit], prev = LESSONS[l.i - 1], next = LESSONS[l.i + 1];
     var h = '<div class="crumbs"><a href="#/learn">Learning path</a> › <a href="#/learn#u' + u.id + '">Unit ' + u.id + ". " + u.name + "</a></div>" +
-      "<h1>" + l.name + "</h1><div>" + '<span class="pill acc">Unit ' + u.id + '</span><span class="pill">about ' + l.mins + " min</span>" + (u.id === "C" ? '<span class="pill hot">new since the midsem</span>' : "") + (u.id === "D" ? '<span class="pill warn">from the past paper, not your notes folder</span>' : "") + "</div>" +
+      "<h1>" + l.name + "</h1><div>" + '<span class="pill acc">Unit ' + u.id + '</span><span class="pill">about ' + l.mins + " min</span>" + (u.id === "D" ? '<span class="pill warn">from the past paper, not your notes folder</span>' : "") + "</div>" +
       (l.prereq.length ? '<p class="small muted">Builds on: ' + l.prereq.map(function (p) { return '<a href="#/lesson/' + p + '">' + LES[p].name + "</a>"; }).join(", ") + "</p>" : "") +
       "<p>" + l.summary + "</p>" +
       '<div class="card"><b>By the end you can</b><ul>' + l.goals.map(function (g) { return "<li>" + g + "</li>"; }).join("") + "</ul></div>" +
@@ -3326,7 +3325,7 @@ var ENDSEM = {
   function viewFinal() {
     var dl = daysLeft();
     var h = '<div class="crumbs"><a href="#/">Home</a></div><h1>End-of-semester guide</h1>' +
-      '<div class="card"><h2 style="margin-top:0">Your study plan</h2>' + dateForm() + (dl === null ? '<p class="small muted">Pick the exam date to get a day-by-day plan. New material (power supplies) and the diagram-heavy lessons come first.</p>' : '<p class="small muted">' + (dl > 0 ? dl + " day" + (dl === 1 ? "" : "s") + " left, counting today." : "") + " Lessons you have already marked studied show a ✓.</p>" + planHTML()) + "</div>" +
+      '<div class="card"><h2 style="margin-top:0">Your study plan</h2>' + dateForm() + (dl === null ? '<p class="small muted">Pick the exam date to get a day-by-day plan. It starts at lesson 1 and goes in order.</p>' : '<p class="small muted">' + (dl > 0 ? dl + " day" + (dl === 1 ? "" : "s") + " left, counting today." : "") + " Lessons you have already marked studied show a ✓.</p>" + planHTML()) + "</div>" +
       '<div class="card"><h2 style="margin-top:0">What was examined last time</h2><table class="formulas cov">' + ENDSEM.coverage.map(function (c) {
         return "<tr><td><b>" + c.label + '</b><div class="small muted">' + c.qs + "</div></td><td>" + c.n + " of 80 questions · " + c.diag + " with a circuit or figure" + bar(c.n, 38) + "</td></tr>";
       }).join("") + "</table></div>" +

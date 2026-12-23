@@ -537,13 +537,13 @@ var ENDSEM = {
     "Sleep. A tired brain makes sign and unit slips in circuit questions."
   ],
   blocks: [
-    { t: "Power supply 1: the supply chain and rectifiers (new material)", ls: ["supply", "halfwave", "fullwave"], h: 4 },
-    { t: "Power supply 2: filters, regulators and fault-finding (new material)", ls: ["filter", "regulator", "complete"], h: 4 },
+    { t: "Semiconductor physics 1: bands, carriers and doping", ls: ["bands", "intrinsic", "doping"], h: 3 },
+    { t: "Semiconductor physics 2: currents, the junction and breakdown", ls: ["drift", "junction", "bias"], h: 3 },
     { t: "Diodes: ideal model and diode circuits (diagram heavy)", ls: ["ideal", "dcirc"], h: 3 },
     { t: "Diodes: real diode, models and types", ls: ["real", "models", "types"], h: 3 },
+    { t: "Power supply 1: the supply chain and rectifiers", ls: ["supply", "halfwave", "fullwave"], h: 4 },
+    { t: "Power supply 2: filters, regulators and fault-finding", ls: ["filter", "regulator", "complete"], h: 4 },
     { t: "BJT basics", ls: ["bjt"], h: 3 },
-    { t: "BJT circuits (diagram heavy)", ls: ["bjtdc"], h: 4 },
-    { t: "Semiconductor physics 1: bands, carriers and doping", ls: ["bands", "intrinsic", "doping"], h: 3 },
-    { t: "Semiconductor physics 2: currents, the junction and breakdown", ls: ["drift", "junction", "bias"], h: 3 }
+    { t: "BJT circuits (diagram heavy)", ls: ["bjtdc"], h: 4 }
   ]
 };
